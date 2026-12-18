@@ -22,15 +22,28 @@ Seluruh teks, daftar momen, galeri, pelajaran, surat penutup, dan judul musik di
 
 ### Mengganti & Mengompres Foto
 
-1. Taruh foto asli (`.jpg`, `.png`, `.jpeg`, `.webp`) ke dalam folder `raw-photos/` (buat folder ini di root proyek jika belum ada).
-2. Jalankan perintah kompresi agar gambar diperkecil ke ukuran optimal (`.webp`, maks 1600px, kualitas 80):
+Format foto yang didukung: **`.jpg`, `.jpeg`, `.png`, `.heic` / `.heif`** (foto iPhone), serta `.webp`, `.avif`, `.tiff`.
+
+**Cara 1 — Otomatis Dikompres (Direkomendasikan):**
+
+1. Taruh foto asli (`.jpg`, `.jpeg`, `.png`, `.heic`, dll.) ke dalam folder `raw-photos/` (sudah tersedia di root proyek).
+2. Agar tidak perlu mengubah jalur file di `src/data/kenangan.ts`, samakan nama file dengan daftar slot berikut:
+   - Foto utama: `hero-utama` (mis. `hero-utama.jpg` atau `hero-utama.heic`)
+   - Linimasa: `momen-1` s/d `momen-5`
+   - Galeri: `galeri-1` s/d `galeri-8`
+3. Jalankan perintah kompresi agar gambar diperkecil ke ukuran optimal (`.webp`, maks 1600px, kualitas 80):
 
    ```bash
    npm run compress-photos
    ```
 
-3. Foto terkompres otomatis masuk ke `public/images/<nama-file>.webp`.
-4. Sesuaikan jalur foto pada `src/data/kenangan.ts` (misalnya `/images/hero-utama.webp`, `/images/momen-1.webp`, `/images/galeri-1.webp`, dst.).
+4. Foto terkompres otomatis masuk ke `public/images/<nama-file>.webp`. Jika memakai nama file baru, sesuaikan jalur `src` / `photo` di `src/data/kenangan.ts`.
+
+**Cara 2 — Langsung ke `public/images/` (Tanpa Menjalankan Kompresi):**
+
+1. Taruh foto `.jpg`, `.jpeg`, `.png`, `.webp`, atau `.heic` langsung di folder `public/images/`.
+2. Ubah jalur file di `src/data/kenangan.ts` (misalnya `/images/hero-utama.jpg` atau `/images/momen-1.heic`).
+3. File `.heic` akan otomatis dikonversi ke `.webp` saat `npm run dev` maupun `npm run build` agar bisa tampil di semua browser (Chrome, Edge, Firefox, Safari, HP Android & iPhone).
 
 ### Menambahkan Musik Latar Sendiri
 

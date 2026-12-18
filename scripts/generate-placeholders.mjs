@@ -243,10 +243,19 @@ function renderMotif(spec) {
   }
 }
 
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
 function buildSvg(spec) {
-  const safeBadge = spec.badge;
-  const safeTitle = spec.title;
-  const safeSubtitle = spec.subtitle;
+  const safeBadge = escapeXml(spec.badge);
+  const safeTitle = escapeXml(spec.title);
+  const safeSubtitle = escapeXml(spec.subtitle);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${spec.width}" height="${spec.height}" viewBox="0 0 ${spec.width} ${spec.height}">
     <defs>

@@ -5,12 +5,12 @@
  * Seluruh teks, foto, cerita linimasa, galeri, pelajaran, surat penutup,
  * dan pengaturan musik latar tersimpan di satu file ini agar mudah diubah.
  *
- * Cara mengganti foto:
+ * Cara mengganti foto (mendukung .jpg, .jpeg, .png, .heic, .webp):
  * 1. Taruh foto asli Anda di folder `raw-photos/` lalu jalankan:
  *    `npm run compress-photos`
- *    (foto otomatis dikompres ke format .webp di `public/images/`).
- * 2. Atau langsung taruh file foto di `public/images/` lalu ubah nama filenya
- *    pada bagian `src` di bawah ini.
+ *    (semua format termasuk .heic otomatis dikompres ke .webp di `public/images/`).
+ * 2. Atau langsung taruh file foto (.jpg/.jpeg/.png/.heic/.webp) di `public/images/`
+ *    lalu ubah nama filenya pada bagian `src` / `photo` di bawah ini.
  *
  * Cara mengganti musik latar:
  * Taruh file lagu (.mp3) di `public/audio/backsound.mp3` (atau ubah `audioSrc`).
@@ -129,7 +129,7 @@ export const kenanganData: KenanganData = {
     ctaLabel: 'Baca Cerita Kita',
     photo: {
       id: 'hero-main',
-      src: '/images/hero-utama.webp',
+      src: '/raw-photos/DSCF4748.JPG',
       alt: 'Foto utama kenangan bersama Kak Laurita di Lab Manajemen Lanjut',
       caption: 'Kak Laurita — Mentor yang sabar membimbing kami di Lab Manajemen Lanjut.',
       date: 'Lab Manajemen Lanjut',
@@ -146,24 +146,24 @@ export const kenanganData: KenanganData = {
       {
         id: 'moment-1',
         date: 'Awal Pertemuan',
-        tag: 'Perkenalan Lab',
-        title: 'Hari Pertama Duduk di Meja Lab Manajemen Lanjut',
+        tag: 'Pertama Kali Jaga',
+        title: 'Hari Pertama Jadi Asisten & Programmer Di Lab Manajemen Lanjut',
         story:
-          'Masih ingat rasanya baru pertama kali masuk lab dengan banyak tanda tanya. Sambutan Kak Laurita yang ramah dan tenang langsung membuat suasana terasa hangat, seolah ruang lab bukan tempat yang menakutkan.',
-        photo: '/images/momen-1.webp',
+          'Masih ingat pertama kali jaga lab sebagai asisten & programmer, sedikit canggung tapi juga merasa bangga bisa membantu. Terlebih di sini saya juga belajar banyak hal baru, mulai dari isi kartu praktikum, menilai Laporan Pendahuluan dan Laporan Akhir.',
+        photo: '/raw-photos/ujian1.jpeg',
         photoAlt: 'Suasana awal perkenalan di ruang Lab Manajemen Lanjut',
-        photoCaption: 'Awal perjalanan bimbingan di meja kerja lab.',
+        photoCaption: 'Foto pertama setelah ujian',
       },
       {
         id: 'moment-2',
-        date: 'Masa Pendalaman',
-        tag: 'Diskusi & Bedah Materi',
+        date: 'Day 1 Pake Batik ManLan',
+        tag: 'Full Tim Sesuai Jadwal',
         title: 'Coretan Catatan dan Diskusi Panjang yang Mencerdaskan',
         story:
           'Setiap kali kami bingung menyusun alur analisis atau laporan manajemen, Kak Laurita tidak pernah langsung memberi jalan pintas. Kakak selalu mengajak kami berpikir runtut sampai akhirnya kami menemukan jawabannya sendiri.',
-        photo: '/images/momen-2.webp',
+        photo: '/raw-photos/batik1.jpeg',
         photoAlt: 'Catatan diskusi dan bimbingan materi manajemen',
-        photoCaption: 'Lembar catatan penuh koreksi yang bikin makin paham.',
+        photoCaption: 'Kak Marissa pertama kali ga backup.',
       },
       {
         id: 'moment-3',
@@ -172,7 +172,7 @@ export const kenanganData: KenanganData = {
         title: 'Belajar Tetap Tenang di Tengah Revisi dan Tenggat Waktu',
         story:
           'Ada masa-masa ketika jadwal terasa padat dan revisi datang bertubi-tubi. Di saat kami mulai panik, kehadiran Kakak yang tenang dan solutif selalu jadi pengingat untuk menarik napas dan membereskan satu hal pada satu waktu.',
-        photo: '/images/momen-3.webp',
+        photo: '/raw-photos/1.jpeg',
         photoAlt: 'Momen mengerjakan tugas lab bersama di sore hari',
         photoCaption: 'Sore menjelang tenggat, ditemani kopi dan arahan sabar.',
       },
@@ -183,18 +183,18 @@ export const kenanganData: KenanganData = {
         title: 'Obrolan Ringan yang Membuat Lab Terasa Seperti Rumah',
         story:
           'Di luar urusan modul dan target lab, obrolan santai di sela istirahat tentang kuliah, rencana ke depan, dan cerita sehari-hari selalu jadi bagian yang paling dirindukan. Kakak tidak cuma mentor, tapi juga kakak yang mau mendengar.',
-        photo: '/images/momen-4.webp',
+        photo: '/raw-photos/day1.jpeg',
         photoAlt: 'Suasana hangat bercerita bersama di sela kegiatan lab',
         photoCaption: 'Obrolan ringan yang selalu mengisi ulang energi.',
       },
       {
         id: 'moment-5',
-        date: 'Penutup Periode · Jan 2027',
+        date: 'Training Terakhir · Sep 2026',
         tag: 'Terima Kasih',
         title: 'Melangkah ke Babak Baru dengan Bekal dari Kakak',
         story:
           'Sebentar lagi masa kebersamaan di periode ini akan berlanjut ke langkah masing-masing. Semua kesabaran, ketelitian, dan kepercayaan yang Kak Laurita berikan akan terus kami bawa jauh setelah keluar dari pintu lab.',
-        photo: '/images/momen-5.webp',
+        photo: '/raw-photos/t1.jpeg',
         photoAlt: 'Kenangan penutup periode di Lab Manajemen Lanjut',
         photoCaption: 'Sampai jumpa di cerita-cerita baik berikutnya, Kak.',
       },
@@ -210,7 +210,7 @@ export const kenanganData: KenanganData = {
     photos: [
       {
         id: 'gal-1',
-        src: '/images/galeri-1.webp',
+        src: '/raw-photos/t1.jpeg',
         alt: 'Bingkai kenangan diskusi pagi di Lab Manajemen Lanjut',
         caption: 'Diskusi pagi sebelum praktikum dimulai',
         date: 'Lab Manajemen Lanjut',
@@ -218,7 +218,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-2',
-        src: '/images/galeri-2.webp',
+        src: '/raw-photos/batik1.jpeg',
         alt: 'Bingkai kenangan catatan dan materi bimbingan',
         caption: 'Coretan konsep yang pelan-pelan jadi paham',
         date: 'Catatan Bimbingan',
@@ -226,7 +226,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-3',
-        src: '/images/galeri-3.webp',
+        src: '/raw-photos/ujian1.jpeg',
         alt: 'Bingkai kenangan suasana meja kerja lab sore hari',
         caption: 'Cahaya sore di dekat jendela ruang lab',
         date: 'Sore di Kampus',
@@ -234,7 +234,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-4',
-        src: '/images/galeri-4.webp',
+        src: '/raw-photos/day1.jpeg',
         alt: 'Bingkai kenangan evaluasi bersama mentor',
         caption: 'Sesi evaluasi yang penuh masukan berharga',
         date: 'Evaluasi Mingguan',
@@ -242,7 +242,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-5',
-        src: '/images/galeri-5.webp',
+        src: '/raw-photos/11.jpeg',
         alt: 'Bingkai kenangan istirahat dan tawa bersama',
         caption: 'Secangkir hangat di sela jadwal yang padat',
         date: 'Istirahat Sejenak',
@@ -250,7 +250,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-6',
-        src: '/images/galeri-6.webp',
+        src: '/raw-photos/14.jpeg',
         alt: 'Bingkai kenangan persiapan presentasi akhir',
         caption: 'Persiapan terakhir sebelum hari presentasi',
         date: 'Menjelang Akhir',
@@ -258,7 +258,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-7',
-        src: '/images/galeri-7.webp',
+        src: '/raw-photos/3.jpeg',
         alt: 'Bingkai kenangan dokumentasi tim Lab Manajemen Lanjut',
         caption: 'Momen kebersamaan yang tak terasa cepat berlalu',
         date: 'Dokumentasi Tim',
@@ -266,7 +266,7 @@ export const kenanganData: KenanganData = {
       },
       {
         id: 'gal-8',
-        src: '/images/galeri-8.webp',
+        src: '/raw-photos/13.jpeg',
         alt: 'Bingkai kenangan penutup untuk Kak Laurita',
         caption: 'Terima kasih untuk setiap waktu yang diluangkan',
         date: 'Januari 2027',
@@ -337,7 +337,7 @@ export const kenanganData: KenanganData = {
       'Terima kasih sekali lagi, Kak Laurita. Semoga halaman ini bisa menjadi pengingat kecil bahwa kehadiran Kakak di lab pernah sangat berarti bagi kami.',
     signature: {
       closing: 'Dengan penuh hormat dan terima kasih,',
-      name: 'Audhril Dwi Van Dharma Pranata',
+      name: 'Ayam Warna-Warni Karawaci',
       role: 'Lab Manajemen Lanjut',
     },
   },
