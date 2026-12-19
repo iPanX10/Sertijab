@@ -45,26 +45,13 @@ export function ClosingLetterSection({
           </h2>
         </motion.div>
 
-        {/* Amplop yang terbuka, lalu suratnya naik */}
+        {/* Surat naik dari bawah */}
         <div className="relative mt-14">
-          <motion.div
-            initial={{ scaleY: 1 }}
-            whileInView={{ scaleY: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
-              transformOrigin: 'top',
-            }}
-            className="absolute inset-x-0 top-0 z-20 h-28 bg-[#4F6B52] sm:h-36"
-            aria-hidden="true"
-          />
-
           <motion.article
             initial={{ opacity: 0, y: 60, rotate: -1.5 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ type: 'spring', stiffness: 60, damping: 18, delay: 0.5 }}
+            transition={{ type: 'spring', stiffness: 60, damping: 18, delay: 0.1 }}
             className="relative rounded-[2rem] bg-[#FFFEF8] p-7 shadow-[0_28px_60px_-26px_rgba(34,49,39,0.5)] sm:p-12"
           >
             {/* Selotip */}
@@ -83,7 +70,7 @@ export function ClosingLetterSection({
               initial="hidden"
               whileInView="show"
               viewport={{ once: false, amount: 0.1 }}
-              transition={{ staggerChildren: 0.18, delayChildren: 0.7 }}
+              transition={{ staggerChildren: 0.18, delayChildren: 0.3 }}
               className="mt-6 space-y-4 font-serif-body text-base leading-[1.85] text-[#2F3F33] sm:text-[17px]"
             >
               {letter.paragraphs.map((paragraph, index) => (
@@ -111,7 +98,7 @@ export function ClosingLetterSection({
                 initial={{ scale: 0, rotate: -30 }}
                 whileInView={{ scale: 1, rotate: 8 }}
                 viewport={{ once: false, amount: 0.3 }}
-                transition={{ type: 'spring', stiffness: 200, damping: 10, delay: 1.6 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 10, delay: 1.0 }}
                 className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F2C6C0] text-[#C66F65]"
                 aria-hidden="true"
               >
