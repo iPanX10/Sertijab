@@ -1,4 +1,7 @@
-﻿node_modules/
+node_modules/
 dist/
 .env
 .env.local
+
+# Foto mentah (besar & pribadi), cukup disimpan lokal
+raw-photos/
