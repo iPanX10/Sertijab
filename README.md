@@ -1,77 +1,214 @@
-# Website Kenangan untuk Kak Laurita — Lab Manajemen Lanjut
+# Sertijab — Kenangan untuk Kak Laurita
 
-Website satu halaman (*single-page keepsake*) bertema hangat dan sederhana yang dirancang khusus agar mudah dibuka **Kak Laurita** melalui tautan di HP maupun laptop.
+Website kenang-kenangan satu halaman yang dibuat sebagai bentuk apresiasi dan ucapan terima kasih untuk Kak Laurita, mentor di **Lab Manajemen Lanjut**.
 
-## Fitur Utama (Sesuai PRD)
+Website ini merangkum perjalanan, cerita kecil, foto, pelajaran, dan surat penutup dalam satu halaman yang dapat dibuka melalui desktop maupun perangkat mobile.
 
-- **Pembuka**: Judul hangat, nama **Kak Laurita**, serta satu foto utama dalam bingkai polaroid (bisa diperbesar).
-- **Linimasa**: Catatan momen selama di **Lab Manajemen Lanjut** lengkap dengan tanggal, cerita singkat, dan foto.
-- **Galeri Otomatis**: Deretan foto dalam bingkai yang berjalan otomatis (dua baris bergerak halus ke arah berlawanan), mendukung jeda otomatis saat disentuh/diarahkan kursor, tombol **Jeda/Lanjutkan Scroll**, dan **Lightbox** klik-untuk-memperbesar.
-- **Pelajaran**: Kutipan serta poin-poin penting yang dipelajari dari Kak Laurita.
-- **Surat Penutup**: Ucapan terima kasih personal yang nyaman dibaca di layar HP.
-- **Musik Latar (Opsional)**: Tidak pernah diputar otomatis; hanya menyala saat tombol musik ditekan.
-- **Privasi (`noindex`)**: Dilengkapi `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">`, `public/robots.txt`, serta header HTTP `X-Robots-Tag` di `vercel.json` agar tidak diindeks mesin pencari.
+## ✨ Fitur
 
----
+- **Hero section** — pembuka dengan foto dan pesan apresiasi.
+- **Timeline kenangan** — rangkaian momen selama kegiatan di Lab Manajemen Lanjut.
+- **Galeri foto interaktif** — galeri bergerak dengan kontrol jeda dan fitur lightbox untuk memperbesar foto.
+- **Pelajaran berharga** — rangkuman hal-hal yang dipelajari selama kebersamaan di lab.
+- **Surat penutup** — pesan terima kasih yang disusun khusus untuk Kak Laurita.
+- **Musik latar opsional** — musik hanya diputar setelah pengunjung menekan tombol; tidak menggunakan autoplay.
+- **Responsive layout** — dirancang agar nyaman dibuka melalui desktop, laptop, tablet, maupun smartphone.
+- **Pengaturan mesin pencari** — dilengkapi meta robots, `robots.txt`, dan header `X-Robots-Tag` untuk meminta mesin pencari tidak mengindeks halaman.
 
-## Cara Mengubah Konten & Foto
+## 🧰 Teknologi
 
-Seluruh teks, daftar momen, galeri, pelajaran, surat penutup, dan judul musik disimpan dalam **satu file data**:
+| Teknologi | Kegunaan |
+| --- | --- |
+| React 19 | Library antarmuka |
+| TypeScript | Type safety |
+| Vite 6 | Development server dan build tool |
+| Tailwind CSS 4 | Styling |
+| Framer Motion | Animasi dan transisi |
+| Lucide React | Ikon |
+| Sharp | Pemrosesan dan kompresi gambar |
+| Vercel | Opsi deployment |
 
-- `src/data/kenangan.ts`
+## 📁 Struktur Project
 
-### Mengganti & Mengompres Foto
+```text
+Sertijab/
+├── public/
+│   ├── images/             # Foto yang digunakan website
+│   └── robots.txt          # Instruksi untuk crawler
+├── scripts/
+│   ├── compress-photos.mjs # Script kompresi foto
+│   └── image-utils.mjs     # Utilitas pemrosesan gambar
+├── src/
+│   ├── components/
+│   │   ├── ClosingLetterSection.tsx
+│   │   ├── GallerySection.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── LessonsSection.tsx
+│   │   ├── LightboxModal.tsx
+│   │   ├── MusicPlayer.tsx
+│   │   ├── Navbar.tsx
+│   │   └── TimelineSection.tsx
+│   ├── data/
+│   │   └── kenangan.ts     # Konten utama website
+│   ├── utils/              # Utilitas pendukung
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── vercel.json
+├── package.json
+└── vite.config.ts
+```
 
-Format foto yang didukung: **`.jpg`, `.jpeg`, `.png`, `.heic` / `.heif`** (foto iPhone), serta `.webp`, `.avif`, `.tiff`.
+## 🚀 Menjalankan Project
 
-**Cara 1 — Otomatis Dikompres (Direkomendasikan):**
+Pastikan Node.js dan npm sudah terpasang.
 
-1. Taruh foto asli (`.jpg`, `.jpeg`, `.png`, `.heic`, dll.) ke dalam folder `raw-photos/` (sudah tersedia di root proyek).
-2. Agar tidak perlu mengubah jalur file di `src/data/kenangan.ts`, samakan nama file dengan daftar slot berikut:
-   - Foto utama: `hero-utama` (mis. `hero-utama.jpg` atau `hero-utama.heic`)
-   - Linimasa: `momen-1` s/d `momen-5`
-   - Galeri: `galeri-1` s/d `galeri-8`
-3. Jalankan perintah kompresi agar gambar diperkecil ke ukuran optimal (`.webp`, maks 1600px, kualitas 80):
+1. Clone repository:
+
+   ```bash
+   git clone https://github.com/iPanX10/Sertijab.git
+   ```
+
+2. Masuk ke folder project:
+
+   ```bash
+   cd Sertijab
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Jalankan development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Buka alamat lokal yang ditampilkan Vite di terminal (umumnya `http://localhost:5173`).
+
+## 📝 Mengubah Konten Website
+
+Sebagian besar konten website dipusatkan di:
+
+```text
+src/data/kenangan.ts
+```
+
+Di file tersebut kamu dapat mengubah:
+
+- Nama mentor dan informasi website.
+- Judul, deskripsi, serta foto pada hero section.
+- Tanggal, judul, cerita, dan foto timeline.
+- Foto, alt text, caption, dan rasio galeri.
+- Kutipan serta daftar pelajaran.
+- Isi surat penutup dan tanda tangan.
+- Pengaturan musik latar.
+
+Untuk mengganti foto, letakkan file di `public/images/`, lalu sesuaikan nilai `src` atau `photo` pada `src/data/kenangan.ts`. Contoh:
+
+```ts
+{
+  id: 'gal-1',
+  src: '/images/foto-bersama.webp',
+  alt: 'Foto bersama anggota Lab Manajemen Lanjut',
+  caption: 'Salah satu momen kebersamaan di lab',
+  aspect: 'landscape',
+}
+```
+
+Gunakan deskripsi yang jelas pada `alt` untuk membantu aksesibilitas. `caption` adalah teks yang terlihat oleh pengunjung.
+
+### Kompresi Foto
+
+Project menyediakan script untuk mengubah foto menjadi WebP dengan ukuran maksimal 1600 px.
+
+1. Buat folder `raw-photos/` di root project jika belum tersedia.
+2. Masukkan foto asli ke folder tersebut. Format yang didukung mengikuti ekstensi yang ditangani script, termasuk JPG, JPEG, PNG, WebP, dan HEIC/HEIF.
+3. Jalankan:
 
    ```bash
    npm run compress-photos
    ```
 
-4. Foto terkompres otomatis masuk ke `public/images/<nama-file>.webp`. Jika memakai nama file baru, sesuaikan jalur `src` / `photo` di `src/data/kenangan.ts`.
+4. Hasil kompresi akan disimpan di `public/images/`.
 
-**Cara 2 — Langsung ke `public/images/` (Tanpa Menjalankan Kompresi):**
+Pastikan nama file hasil kompresi sesuai dengan path foto yang digunakan di `src/data/kenangan.ts`. Jangan memasukkan foto mentah atau foto pribadi ke repository jika belum mendapat izin untuk membagikannya.
 
-1. Taruh foto `.jpg`, `.jpeg`, `.png`, `.webp`, atau `.heic` langsung di folder `public/images/`.
-2. Ubah jalur file di `src/data/kenangan.ts` (misalnya `/images/hero-utama.jpg` atau `/images/momen-1.heic`).
-3. File `.heic` akan otomatis dikonversi ke `.webp` saat `npm run dev` maupun `npm run build` agar bisa tampil di semua browser (Chrome, Edge, Firefox, Safari, HP Android & iPhone).
+### Musik Latar
 
-### Menambahkan Musik Latar Sendiri
+Pemutar musik tidak melakukan autoplay. Pengunjung harus menekan tombol musik terlebih dahulu.
 
-1. Taruh file musik pilihan (`.mp3`) di `public/audio/backsound.mp3`.
-2. Ubah judul/label di bagian `music` pada `src/data/kenangan.ts`.
-3. Jika file `.mp3` belum ditaruh, pemutar musik otomatis memakai instrumen ambient lembut bawaan saat tombol ditekan.
+Untuk menggunakan file audio sendiri:
 
----
+1. Buat folder `public/audio/`.
+2. Simpan file audio yang penggunaannya telah diizinkan sebagai `backsound.mp3`.
+3. Atur konfigurasi `music` di `src/data/kenangan.ts`:
 
-## Menjalankan Secara Lokal
+   ```ts
+   music: {
+     enabled: true,
+     title: 'Judul Musik',
+     artist: 'Nama Artis',
+     audioSrc: '/audio/backsound.mp3',
+     buttonLabelIdle: 'Putar Musik',
+     buttonLabelPlaying: 'Jeda Musik',
+   }
+   ```
 
-```bash
-npm install
-npm run dev
-```
+Jika `audioSrc` dikosongkan, pemutar menggunakan ambient synth bawaan project.
 
-Build produksi:
+## 🏗️ Build untuk Production
+
+Jalankan pemeriksaan TypeScript sekaligus build Vite:
 
 ```bash
 npm run build
+```
+
+Untuk melihat hasil build secara lokal:
+
+```bash
 npm run preview
 ```
 
+Hasil build berada di folder `dist/`.
+
+## ☁️ Deployment ke Vercel
+
+Repository ini menggunakan Vite dan sudah memiliki konfigurasi header melalui `vercel.json`.
+
+1. Push perubahan terbaru ke GitHub.
+2. Buka [vercel.com/new](https://vercel.com/new).
+3. Import repository `iPanX10/Sertijab`.
+4. Pastikan konfigurasi project:
+
+   | Pengaturan | Nilai |
+   | --- | --- |
+   | Framework Preset | Vite |
+   | Root Directory | `./` |
+   | Build Command | `npm run build` |
+   | Output Directory | `dist` |
+   | Install Command | `npm install` |
+
+5. Klik **Deploy**.
+
+Setelah deployment berhasil, Vercel akan memberikan URL website. Deployment berikutnya dapat berjalan otomatis setiap ada push ke branch yang terhubung.
+
+## 🔒 Privasi dan Penggunaan Foto
+
+Website ini dibuat untuk keperluan kenang-kenangan personal. Beberapa hal penting sebelum membagikan website:
+
+- Pastikan sudah memperoleh persetujuan dari orang yang nama atau fotonya ditampilkan.
+- Pastikan musik, foto, dan aset lain memiliki izin atau lisensi penggunaan yang sesuai.
+- Konfigurasi `noindex`, `robots.txt`, dan `X-Robots-Tag` hanya meminta crawler mesin pencari untuk tidak mengindeks halaman. **Pengaturan tersebut bukan sistem keamanan dan tidak membatasi orang yang memiliki URL untuk membuka website.**
+- Repository GitHub saat ini bersifat publik. File foto dan source code yang ada di repository dapat dilihat publik. Mengubah repository menjadi private tidak otomatis membuat website Vercel yang sudah di-deploy menjadi privat.
+
+Jika konten harus benar-benar terbatas untuk orang tertentu, gunakan mekanisme proteksi akses yang sesuai sebelum membagikan URL.
+
 ---
 
-## Hosting Privat di Vercel
-
-1. Simpan proyek ini di **repository GitHub/GitLab privat**.
-2. Hubungkan repository tersebut ke **Vercel** (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
-3. File `vercel.json` sudah otomatis menerapkan header `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex` bersama `public/robots.txt` dan tag meta di `index.html`.
-4. Sebelum membagikan tautan, pastikan **Kak Laurita sudah mengizinkan** nama dan fotonya ditampilkan di website ini.
+Dibuat dengan rasa hormat dan terima kasih untuk Kak Laurita dan keluarga **Lab Manajemen Lanjut**.
