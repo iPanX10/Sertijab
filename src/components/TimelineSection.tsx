@@ -1,5 +1,11 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type Variants,
+} from 'framer-motion';
 import { Expand } from 'lucide-react';
 import type { KenanganData, PhotoItem, TimelineMoment } from '../data/kenangan';
 
@@ -25,14 +31,16 @@ const BACKING_COLORS = [
   'bg-[#F2C6C0]',
 ];
 
+const SMOOTH = { stiffness: 70, damping: 24, mass: 0.7 };
+
 const textContainer = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12 } },
 };
 
-const textItem = {
+const textItem: Variants = {
   hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55 } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
 interface MomentChapterProps {
@@ -51,14 +59,20 @@ function MomentChapter({ moment, index, total, onOpenPhoto }: MomentChapterProps
   });
 
   // Foto "jatuh" miring lalu meluruskan diri saat bab berada di tengah layar
-  const rotate = useTransform(
+  const rotateRaw = useTransform(
     scrollYProgress,
     [0, 0.4, 0.6, 1],
     isEven ? [-8, 0, 0, 5] : [8, 0, 0, -5],
   );
-  const photoY = useTransform(scrollYProgress, [0, 1], [70, -70]);
-  const scale = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [0.86, 1, 1, 0.96]);
-  const bigNumberY = useTransform(scrollYProgress, [0, 1], [-30, 60]);
+  const photoYRaw = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const scaleRaw = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [0.86, 1, 1, 0.96]);
+  const bigNumberYRaw = useTransform(scrollYProgress, [0, 1], [-30, 60]);
+
+  // Pegas membuat gerakan mengikuti scroll terasa halus, tidak patah-patah
+  const rotate = useSpring(rotateRaw, SMOOTH);
+  const photoY = useSpring(photoYRaw, SMOOTH);
+  const scale = useSpring(scaleRaw, SMOOTH);
+  const bigNumberY = useSpring(bigNumberYRaw, SMOOTH);
 
   const photoItem: PhotoItem = {
     id: moment.id,
@@ -176,7 +190,7 @@ export function TimelineSection({ timeline, onOpenPhoto }: TimelineSectionProps)
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-2xl text-center"
         >
           <p className="font-hand text-3xl text-[#4F6B52]">{timeline.eyebrow}</p>

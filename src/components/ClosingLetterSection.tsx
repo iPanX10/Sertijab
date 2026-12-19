@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { ArrowUp, Heart } from 'lucide-react';
 import type { KenanganData } from '../data/kenangan';
 
@@ -7,9 +7,9 @@ interface ClosingLetterSectionProps {
   footerNote: string;
 }
 
-const paragraphVariants = {
+const paragraphVariants: Variants = {
   hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export function ClosingLetterSection({
@@ -36,7 +36,7 @@ export function ClosingLetterSection({
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="text-center"
         >
           <p className="font-hand text-3xl text-[#3C5540]">{letter.eyebrow}</p>
@@ -64,7 +64,7 @@ export function ClosingLetterSection({
             initial={{ opacity: 0, y: 60, rotate: -1.5 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={{ once: false, amount: 0.15 }}
-            transition={{ type: 'spring', stiffness: 80, damping: 16, delay: 0.5 }}
+            transition={{ type: 'spring', stiffness: 60, damping: 18, delay: 0.5 }}
             className="relative rounded-[2rem] bg-[#FFFEF8] p-7 shadow-[0_28px_60px_-26px_rgba(34,49,39,0.5)] sm:p-12"
           >
             {/* Selotip */}

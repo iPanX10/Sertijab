@@ -37,19 +37,20 @@
   background-size: 28px 28px;
 }
 
-/* Bentuk organik yang pelan-pelan berubah */
+/* Bentuk organik: hanya memakai transform agar ringan dan mulus di HP */
 @keyframes blob-morph {
   0%, 100% {
-    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    transform: rotate(0deg) scale(1);
   }
   50% {
-    border-radius: 40% 60% 42% 58% / 58% 40% 60% 42%;
+    transform: rotate(14deg) scale(1.07);
   }
 }
 
 .blob {
   border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-  animation: blob-morph 16s ease-in-out infinite;
+  animation: blob-morph 18s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes float-y {
@@ -57,12 +58,13 @@
     transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
   }
   50% {
-    transform: translate3d(0, -12px, 0) rotate(calc(var(--r, 0deg) + 4deg));
+    transform: translate3d(0, -10px, 0) rotate(calc(var(--r, 0deg) + 3deg));
   }
 }
 
 .float-soft {
-  animation: float-y var(--float-duration, 6s) ease-in-out infinite;
+  animation: float-y var(--float-duration, 7s) ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes nudge-down {

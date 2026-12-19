@@ -27,7 +27,7 @@ export function LessonsSection({ lessons }: LessonsSectionProps) {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-2xl text-center"
         >
           <p className="font-hand text-3xl text-[#4F6B52]">{lessons.eyebrow}</p>
@@ -44,7 +44,7 @@ export function LessonsSection({ lessons }: LessonsSectionProps) {
           initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
           whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ type: 'spring', stiffness: 110, damping: 14 }}
+          transition={{ type: 'spring', stiffness: 70, damping: 18 }}
           className="relative mx-auto mt-14 max-w-3xl rounded-[2.5rem] bg-[#4F6B52] p-8 text-[#FAF8EF] shadow-[0_24px_50px_-22px_rgba(34,49,39,0.55)] sm:p-12"
         >
           <p className="font-hand text-3xl leading-snug sm:text-4xl">
@@ -77,8 +77,8 @@ export function LessonsSection({ lessons }: LessonsSectionProps) {
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 120,
-                  damping: 15,
+                  stiffness: 80,
+                  damping: 18,
                   delay: (index % 2) * 0.1,
                 }}
                 className={`rounded-[2rem] p-7 shadow-[0_14px_30px_-18px_rgba(34,49,39,0.35)] ${style.bg} ${

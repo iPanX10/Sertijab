@@ -67,7 +67,7 @@ export function GallerySection({
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center justify-between gap-5 text-center md:flex-row md:items-end md:text-left"
         >
           <div className="max-w-2xl">
@@ -107,7 +107,7 @@ export function GallerySection({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.08 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="relative mt-10 rounded-[2.5rem] bg-[#E4ECDD] py-7 shadow-[0_20px_55px_-24px_rgba(34,49,39,0.16)] sm:py-10"
         >
           {/* Header kecil ala bingkai pameran */}

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, Expand, Heart, Sparkles, Star } from 'lucide-react';
 import type { KenanganData, PhotoItem } from '../data/kenangan';
 
@@ -39,9 +39,13 @@ export function HeroSection({ hero, onOpenPhoto }: HeroSectionProps) {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const blobY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const photoYRaw = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const textYRaw = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const blobYRaw = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const smooth = { stiffness: 70, damping: 24, mass: 0.7 };
+  const photoY = useSpring(photoYRaw, smooth);
+  const textY = useSpring(textYRaw, smooth);
+  const blobY = useSpring(blobYRaw, smooth);
 
   return (
     <section
