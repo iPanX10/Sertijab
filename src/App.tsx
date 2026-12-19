@@ -35,7 +35,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="paper-grain min-h-screen bg-[#FBF7F0] text-[#2B2118]">
+      <div className="paper-grain min-h-screen bg-[#FAF8EF] text-[#223127]">
         <Navbar
           brandLabel={kenanganData.siteMeta.brandLabel}
           labName={kenanganData.siteMeta.labName}

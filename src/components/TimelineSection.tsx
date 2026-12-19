@@ -1,142 +1,205 @@
-import { motion } from 'framer-motion';
-import { Calendar, Expand } from 'lucide-react';
-import type { KenanganData, PhotoItem } from '../data/kenangan';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Expand } from 'lucide-react';
+import type { KenanganData, PhotoItem, TimelineMoment } from '../data/kenangan';
 
 interface TimelineSectionProps {
   timeline: KenanganData['timeline'];
   onOpenPhoto: (photo: PhotoItem) => void;
 }
 
+// Setiap momen punya warna latar sendiri supaya terasa seperti bab cerita
+const CHAPTER_TINTS = [
+  'bg-[#E4ECDD]',
+  'bg-[#F8DCD8]',
+  'bg-[#FAF0C8]',
+  'bg-[#DCEBEC]',
+  'bg-[#E4ECDD]',
+];
+
+const BACKING_COLORS = [
+  'bg-[#F6E3A1]',
+  'bg-[#CDE3E4]',
+  'bg-[#F2C6C0]',
+  'bg-[#F6E3A1]',
+  'bg-[#F2C6C0]',
+];
+
+const textContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
+};
+
+const textItem = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55 } },
+};
+
+interface MomentChapterProps {
+  moment: TimelineMoment;
+  index: number;
+  total: number;
+  onOpenPhoto: (photo: PhotoItem) => void;
+}
+
+function MomentChapter({ moment, index, total, onOpenPhoto }: MomentChapterProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const isEven = index % 2 === 0;
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+
+  // Foto "jatuh" miring lalu meluruskan diri saat bab berada di tengah layar
+  const rotate = useTransform(
+    scrollYProgress,
+    [0, 0.4, 0.6, 1],
+    isEven ? [-8, 0, 0, 5] : [8, 0, 0, -5],
+  );
+  const photoY = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const scale = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [0.86, 1, 1, 0.96]);
+  const bigNumberY = useTransform(scrollYProgress, [0, 1], [-30, 60]);
+
+  const photoItem: PhotoItem = {
+    id: moment.id,
+    src: moment.photo,
+    alt: moment.photoAlt,
+    caption: moment.photoCaption || moment.title,
+    date: moment.date,
+    aspect: 'landscape',
+  };
+
+  return (
+    <article
+      ref={ref}
+      className={`relative -mt-10 flex min-h-[92vh] items-center overflow-hidden rounded-t-[2.75rem] px-4 pt-24 pb-20 first:mt-0 sm:px-6 ${CHAPTER_TINTS[index % CHAPTER_TINTS.length]}`}
+      style={{ zIndex: index + 1 }}
+    >
+      {/* Penanda urutan bab, besar dan samar di belakang */}
+      <motion.span
+        style={{ y: bigNumberY }}
+        className={`pointer-events-none absolute top-10 font-display text-[10rem] leading-none font-semibold text-white/60 select-none sm:text-[16rem] ${
+          isEven ? 'right-4' : 'left-4'
+        }`}
+        aria-hidden="true"
+      >
+        {index + 1}
+      </motion.span>
+
+      <div className="relative mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-16">
+        {/* Foto */}
+        <div className={isEven ? '' : 'md:order-2'}>
+          <div className="relative mx-auto max-w-md">
+            <div
+              className={`absolute inset-0 translate-x-3 translate-y-3 rotate-3 rounded-[2rem] ${BACKING_COLORS[index % BACKING_COLORS.length]}`}
+              aria-hidden="true"
+            />
+            <motion.button
+              type="button"
+              style={{ rotate, y: photoY, scale }}
+              whileHover={{ rotate: 0 }}
+              onClick={() => onOpenPhoto(photoItem)}
+              className="group relative block w-full cursor-zoom-in rounded-[2rem] bg-white p-3 text-left shadow-[0_22px_44px_-18px_rgba(34,49,39,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F6B52]"
+              aria-label={`Perbesar foto momen: ${moment.title}`}
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem] bg-[#E4ECDD]">
+                <img
+                  src={moment.photo}
+                  alt={moment.photoAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <span className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#223127]/70 text-white backdrop-blur-xs">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </div>
+              {moment.photoCaption && (
+                <p className="mt-3 px-2 pb-1 font-hand text-2xl leading-snug text-[#3C5540]">
+                  {moment.photoCaption}
+                </p>
+              )}
+            </motion.button>
+          </div>
+        </div>
+
+        {/* Cerita */}
+        <motion.div
+          variants={textContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.35 }}
+          className={isEven ? '' : 'md:order-1'}
+        >
+          <motion.p
+            variants={textItem}
+            className="font-hand text-3xl leading-none text-[#4F6B52] sm:text-4xl"
+          >
+            {moment.date}
+          </motion.p>
+
+          <motion.h3
+            variants={textItem}
+            className="mt-3 font-display text-3xl leading-tight font-semibold text-[#223127] sm:text-4xl"
+          >
+            {moment.title}
+          </motion.h3>
+
+          <motion.p
+            variants={textItem}
+            className="mt-4 text-base leading-relaxed text-[#3A4D3E] sm:text-lg"
+          >
+            {moment.story}
+          </motion.p>
+
+          <motion.p
+            variants={textItem}
+            className="mt-5 inline-flex items-center rounded-full bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4F6B52] ring-1 ring-[#D6E0CD]"
+          >
+            {moment.tag}
+            <span className="ml-2 font-normal text-[#58695B]">
+              bab {index + 1} dari {total}
+            </span>
+          </motion.p>
+        </motion.div>
+      </div>
+    </article>
+  );
+}
+
 export function TimelineSection({ timeline, onOpenPhoto }: TimelineSectionProps) {
   return (
-    <section
-      id="linimasa"
-      className="scroll-mt-16 border-t border-[#E7DCCD]/70 bg-[#F4EDE2]/55 px-4 py-16 sm:px-6 sm:py-24"
-    >
-      <div className="mx-auto max-w-4xl">
-        {/* Heading Linimasa */}
+    <section id="linimasa" className="scroll-mt-0">
+      {/* Pembuka linimasa */}
+      <div className="px-4 pt-24 pb-24 sm:px-6 sm:pt-32">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B5633C]">
-            {timeline.eyebrow}
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#2B2118] sm:text-4xl">
+          <p className="font-hand text-3xl text-[#4F6B52]">{timeline.eyebrow}</p>
+          <h2 className="mt-2 font-display text-4xl leading-tight font-semibold text-[#223127] sm:text-5xl">
             {timeline.title}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#6B5A4E]">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#58695B] sm:text-lg">
             {timeline.subtitle}
           </p>
         </motion.div>
+      </div>
 
-        {/* Daftar Momen Linimasa */}
-        <div className="relative mt-12 sm:mt-16">
-          {/* Garis vertikal linimasa */}
-          <div
-            className="absolute top-2 bottom-2 left-4 w-px bg-gradient-to-b from-[#D69F66]/30 via-[#B5633C]/45 to-[#D69F66]/30 md:left-1/2 md:-translate-x-1/2"
-            aria-hidden="true"
+      {/* Bab-bab cerita bertumpuk saat di-scroll */}
+      <div>
+        {timeline.moments.map((moment, index) => (
+          <MomentChapter
+            key={moment.id}
+            moment={moment}
+            index={index}
+            total={timeline.moments.length}
+            onOpenPhoto={onOpenPhoto}
           />
-
-          <div className="space-y-10 sm:space-y-14">
-            {timeline.moments.map((moment, idx) => {
-              const isEven = idx % 2 === 0;
-              const photoItem: PhotoItem = {
-                id: moment.id,
-                src: moment.photo,
-                alt: moment.photoAlt,
-                caption: moment.photoCaption || moment.title,
-                date: moment.date,
-                aspect: 'landscape',
-              };
-
-              return (
-                <motion.article
-                  key={moment.id}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{ duration: 0.55, delay: 0.05 }}
-                  className="relative pl-11 md:grid md:grid-cols-2 md:items-center md:gap-10 md:pl-0"
-                >
-                  {/* Titik simpul linimasa */}
-                  <span
-                    className="absolute top-5 left-4 z-10 flex h-3.5 w-3.5 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#FFFDF9] bg-[#B5633C] shadow-xs md:top-1/2 md:left-1/2 md:-translate-y-1/2"
-                    aria-hidden="true"
-                  />
-
-                  {/* Kolom Foto */}
-                  <div
-                    className={
-                      isEven
-                        ? 'md:pr-8'
-                        : 'md:order-2 md:pl-8'
-                    }
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onOpenPhoto(photoItem)}
-                      className="group block w-full cursor-zoom-in rounded-2xl border border-[#E7DCCD] bg-[#FFFDF9] p-2.5 text-left shadow-[0_12px_28px_-14px_rgba(43,33,24,0.16)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B5633C]"
-                      aria-label={`Perbesar foto momen: ${moment.title}`}
-                    >
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EFE6D8]">
-                        <img
-                          src={moment.photo}
-                          alt={moment.photoAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                        <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-[#2B2118]/68 px-2 py-1 text-[11px] font-medium text-[#FFFDF9] opacity-0 transition-opacity group-hover:opacity-100 sm:opacity-85">
-                          <Expand className="h-3 w-3" />
-                        </span>
-                      </div>
-                      {moment.photoCaption && (
-                        <p className="mt-2 px-1 font-serif-body text-xs italic text-[#6B5A4E]">
-                          {moment.photoCaption}
-                        </p>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Kolom Cerita & Tanggal */}
-                  <div
-                    className={
-                      isEven
-                        ? 'mt-4 md:mt-0 md:pl-8'
-                        : 'mt-4 md:order-1 md:mt-0 md:pr-8 md:text-right'
-                    }
-                  >
-                    <div
-                      className={`flex flex-wrap items-center gap-2 ${
-                        isEven ? '' : 'md:justify-end'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF9] px-3 py-1 text-xs font-semibold text-[#934B29] ring-1 ring-[#E7DCCD]">
-                        <Calendar className="h-3 w-3 text-[#B5633C]" />
-                        {moment.date}
-                      </span>
-                      <span className="text-xs font-medium text-[#6B5A4E]">
-                        · {moment.tag}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-[#2B2118] sm:text-2xl">
-                      {moment.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#54463C] sm:text-base">
-                      {moment.story}
-                    </p>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

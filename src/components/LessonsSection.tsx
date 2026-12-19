@@ -1,91 +1,112 @@
 import { motion } from 'framer-motion';
-import { Quote, Sparkles } from 'lucide-react';
+import { Ear, HeartHandshake, Leaf, Lightbulb, Sparkles } from 'lucide-react';
 import type { KenanganData } from '../data/kenangan';
 
 interface LessonsSectionProps {
   lessons: KenanganData['lessons'];
 }
 
+const ICONS = [Lightbulb, Leaf, Ear, Sparkles, HeartHandshake];
+
+const CARD_STYLES = [
+  { bg: 'bg-[#FAF0C8]', chip: 'bg-[#F6E3A1]', rotate: -1.2 },
+  { bg: 'bg-[#F8DCD8]', chip: 'bg-[#F2C6C0]', rotate: 1.1 },
+  { bg: 'bg-[#DCEBEC]', chip: 'bg-[#CDE3E4]', rotate: -0.8 },
+  { bg: 'bg-[#E4ECDD]', chip: 'bg-[#C9DAC2]', rotate: 1.3 },
+  { bg: 'bg-[#FAF0C8]', chip: 'bg-[#F6E3A1]', rotate: -1 },
+];
+
 export function LessonsSection({ lessons }: LessonsSectionProps) {
   return (
     <section
       id="pelajaran"
-      className="scroll-mt-16 border-t border-[#E7DCCD]/70 bg-[#F4EDE2]/55 px-4 py-16 sm:px-6 sm:py-24"
+      className="scroll-mt-0 overflow-hidden rounded-t-[2.75rem] bg-[#FFFFFF]/70 px-4 py-24 sm:px-6 sm:py-32"
     >
       <div className="mx-auto max-w-5xl">
-        {/* Heading Pelajaran */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B5633C]">
-            {lessons.eyebrow}
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#2B2118] sm:text-4xl">
+          <p className="font-hand text-3xl text-[#4F6B52]">{lessons.eyebrow}</p>
+          <h2 className="mt-2 font-display text-4xl leading-tight font-semibold text-[#223127] sm:text-5xl">
             {lessons.title}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#6B5A4E]">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#58695B] sm:text-lg">
             {lessons.subtitle}
           </p>
         </motion.div>
 
-        {/* Kutipan Utama dari Mentor */}
+        {/* Kutipan dalam balon bicara */}
         <motion.blockquote
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, delay: 0.05 }}
-          className="relative mx-auto mt-10 max-w-3xl rounded-3xl border border-[#E7DCCD] bg-[#FFFDF9] p-6 shadow-[0_14px_34px_-18px_rgba(43,33,24,0.16)] sm:p-9"
+          initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ type: 'spring', stiffness: 110, damping: 14 }}
+          className="relative mx-auto mt-14 max-w-3xl rounded-[2.5rem] bg-[#4F6B52] p-8 text-[#FAF8EF] shadow-[0_24px_50px_-22px_rgba(34,49,39,0.55)] sm:p-12"
         >
-          <Quote
-            className="mb-3 h-7 w-7 text-[#D69F66]"
-            aria-hidden="true"
-          />
-          <p className="font-serif-body text-lg italic leading-relaxed text-[#2B2118] sm:text-xl">
+          <p className="font-hand text-3xl leading-snug sm:text-4xl">
             {lessons.quote}
           </p>
-          <footer className="mt-4 flex items-center gap-2 text-xs font-medium text-[#6B5A4E] sm:text-sm">
-            <Sparkles className="h-3.5 w-3.5 text-[#B5633C]" />
-            <span>{lessons.quoteContext}</span>
+          <footer className="mt-5 text-sm font-medium text-[#E4ECDD]">
+            {lessons.quoteContext}
           </footer>
+          {/* Ekor balon bicara */}
+          <span
+            className="absolute -bottom-4 left-12 h-8 w-8 rotate-45 rounded-sm bg-[#4F6B52]"
+            aria-hidden="true"
+          />
         </motion.blockquote>
 
-        {/* Grid Kartu Pelajaran */}
-        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:gap-6">
-          {lessons.items.map((item, idx) => (
-            <motion.article
-              key={item.number}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: Math.min(idx * 0.06, 0.24) }}
-              className={`group rounded-2xl border border-[#E7DCCD] bg-[#FFFDF9] p-6 shadow-[0_10px_28px_-16px_rgba(43,33,24,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D69F66] ${
-                idx === lessons.items.length - 1 && lessons.items.length % 2 === 1
-                  ? 'md:col-span-2 md:mx-auto md:max-w-xl'
-                  : ''
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-2xl font-semibold text-[#D69F66]">
-                  {item.number}
-                </span>
-                <span className="rounded-full bg-[#F4EDE2] px-3 py-1 text-xs font-semibold text-[#934B29]">
-                  {item.highlight}
-                </span>
-              </div>
+        {/* Kartu pelajaran warna-warni */}
+        <div className="mt-20 grid gap-6 md:grid-cols-2">
+          {lessons.items.map((item, index) => {
+            const style = CARD_STYLES[index % CARD_STYLES.length];
+            const Icon = ICONS[index % ICONS.length];
+            const isLastOdd =
+              index === lessons.items.length - 1 && lessons.items.length % 2 === 1;
 
-              <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-[#2B2118]">
-                {item.title}
-              </h3>
+            return (
+              <motion.article
+                key={item.number}
+                initial={{ opacity: 0, y: 50, rotate: style.rotate * 3 }}
+                whileInView={{ opacity: 1, y: 0, rotate: style.rotate }}
+                whileHover={{ rotate: 0, y: -6 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 120,
+                  damping: 15,
+                  delay: (index % 2) * 0.1,
+                }}
+                className={`rounded-[2rem] p-7 shadow-[0_14px_30px_-18px_rgba(34,49,39,0.35)] ${style.bg} ${
+                  isLastOdd ? 'md:col-span-2 md:mx-auto md:max-w-xl' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl text-[#4F6B52] ${style.chip}`}
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <span className="rounded-full bg-white/80 px-3.5 py-1 text-xs font-semibold text-[#3C5540]">
+                    {item.highlight}
+                  </span>
+                </div>
 
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#54463C] sm:text-base">
-                {item.description}
-              </p>
-            </motion.article>
-          ))}
+                <h3 className="mt-5 font-display text-xl leading-snug font-semibold text-[#223127] sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-base leading-relaxed text-[#3A4D3E]">
+                  {item.description}
+                </p>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

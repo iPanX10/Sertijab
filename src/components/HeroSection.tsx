@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Expand, Heart } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, Expand, Heart, Sparkles, Star } from 'lucide-react';
 import type { KenanganData, PhotoItem } from '../data/kenangan';
 
 interface HeroSectionProps {
@@ -7,109 +8,192 @@ interface HeroSectionProps {
   onOpenPhoto: (photo: PhotoItem) => void;
 }
 
+/** Huruf-huruf nama muncul satu per satu, memantul seperti stiker ditempel. */
+function PopLetters({ text }: { text: string }) {
+  return (
+    <span aria-label={text} className="inline-block">
+      {text.split('').map((char, index) => (
+        <motion.span
+          key={`${char}-${index}`}
+          aria-hidden="true"
+          className="inline-block"
+          initial={{ y: 70, opacity: 0, rotate: index % 2 ? 9 : -9, scale: 0.6 }}
+          animate={{ y: 0, opacity: 1, rotate: 0, scale: 1 }}
+          transition={{
+            type: 'spring',
+            stiffness: 240,
+            damping: 13,
+            delay: 0.3 + index * 0.06,
+          }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
 export function HeroSection({ hero, onOpenPhoto }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const blobY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+
   return (
     <section
+      ref={sectionRef}
       id="pembuka"
-      className="relative overflow-hidden px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pt-28 pb-20 sm:px-6"
     >
-      {/* Cahaya latar lembut */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[38rem] -translate-x-1/2 rounded-full bg-[#EBD4BC]/40 blur-3xl"
+      {/* Bentuk organik pastel di latar */}
+      <motion.div
+        style={{ y: blobY }}
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
-      />
+      >
+        <div className="blob absolute -top-24 -left-24 h-[26rem] w-[26rem] bg-[#E4ECDD]" />
+        <div
+          className="blob absolute right-[-6rem] bottom-[-5rem] h-[24rem] w-[24rem] bg-[#F6E3A1]/55"
+          style={{ animationDelay: '-6s' }}
+        />
+        <div
+          className="blob absolute top-1/3 right-1/4 h-40 w-40 bg-[#F2C6C0]/50"
+          style={{ animationDelay: '-3s' }}
+        />
+      </motion.div>
 
-      <div className="relative mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Kolom Teks Pembuka */}
+      <div className="relative mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-12">
+        {/* Teks pembuka */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{ y: textY }}
           className="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E7DCCD] bg-[#FFFDF9]/90 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#934B29] shadow-xs">
-            <Heart className="h-3.5 w-3.5 fill-[#B5633C]/20 text-[#B5633C]" />
-            <span>{hero.eyebrow}</span>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4F6B52] shadow-sm ring-1 ring-[#D6E0CD]"
+          >
+            <Heart className="h-3.5 w-3.5 fill-[#F2C6C0] text-[#D98F86]" />
+            {hero.eyebrow}
+          </motion.p>
 
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-[#2B2118] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]">
-            {hero.titlePrefix}{' '}
-            <span className="relative inline-block text-[#B5633C]">
-              {hero.mentorName}
-              <svg
-                viewBox="0 0 220 14"
-                fill="none"
-                className="pointer-events-none absolute -bottom-1 left-0 w-full text-[#D69F66]/70"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 10.5C58 3.2 142 2.4 217 9.5"
-                  stroke="currentColor"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+          <motion.p
+            initial={{ opacity: 0, x: -20, rotate: -4 }}
+            animate={{ opacity: 1, x: 0, rotate: -2 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-6 font-hand text-4xl leading-none text-[#4F6B52] sm:text-5xl"
+          >
+            {hero.titlePrefix}
+          </motion.p>
+
+          <h1 className="mt-1 font-display text-6xl leading-[1.02] font-semibold tracking-tight text-[#223127] sm:text-7xl lg:text-[5.5rem]">
+            <PopLetters text={hero.mentorName} />
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#6B5A4E] sm:text-lg lg:mx-0">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#58695B] sm:text-lg lg:mx-0"
+          >
             {hero.subtitle}
-          </p>
+          </motion.p>
 
-          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.05 }}
+            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
+          >
             <a
               href="#linimasa"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#B5633C] px-6 py-3 text-sm font-semibold text-[#FFFDF9] shadow-[0_8px_20px_-6px_rgba(181,99,60,0.55)] transition-all hover:bg-[#934B29] active:scale-[0.99] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4F6B52] px-7 py-3.5 text-sm font-semibold text-[#FAF8EF] shadow-[0_10px_24px_-8px_rgba(79,107,82,0.6)] transition-all hover:-translate-y-0.5 hover:bg-[#3C5540] active:scale-[0.98] sm:w-auto"
             >
-              <span>{hero.ctaLabel}</span>
-              <ArrowDown className="h-4 w-4" />
+              {hero.ctaLabel}
+              <ArrowDown className="nudge-down h-4 w-4" />
             </a>
-            <span className="text-xs font-medium text-[#6B5A4E] sm:px-2">
+            <span className="text-sm font-medium text-[#58695B] sm:px-2">
               {hero.period}
             </span>
-          </div>
+          </motion.div>
         </motion.div>
 
-        {/* Kolom Satu Foto Utama dalam Bingkai Hangat */}
+        {/* Tumpukan polaroid: momen yang paling diingat */}
         <motion.div
-          initial={{ opacity: 0, y: 24, rotate: -1 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="order-1 mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:order-2 lg:col-span-5 lg:max-w-none"
+          style={{ y: photoY }}
+          className="order-1 mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:order-2 lg:col-span-5 lg:max-w-none"
         >
           <div className="relative">
-            {/* Aksen selotip kertas hangat di sudut atas */}
-            <div
-              className="pointer-events-none absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-2 rounded-xs bg-[#E8D5BA]/80 shadow-xs backdrop-blur-[1px]"
+            <motion.div
+              initial={{ opacity: 0, rotate: 0, x: 0 }}
+              animate={{ opacity: 1, rotate: -9, x: -14 }}
+              transition={{ type: 'spring', stiffness: 90, damping: 14, delay: 0.5 }}
+              className="absolute inset-0 rounded-[2rem] bg-[#F2C6C0]"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, rotate: 0, x: 0 }}
+              animate={{ opacity: 1, rotate: 7, x: 14 }}
+              transition={{ type: 'spring', stiffness: 90, damping: 14, delay: 0.65 }}
+              className="absolute inset-0 rounded-[2rem] bg-[#F6E3A1]"
               aria-hidden="true"
             />
 
-            <button
+            <motion.button
               type="button"
               onClick={() => onOpenPhoto(hero.photo)}
-              className="group relative block w-full cursor-zoom-in rounded-2xl border border-[#E7DCCD] bg-[#FFFDF9] p-3 pb-5 text-left shadow-[0_18px_45px_-16px_rgba(43,33,24,0.18)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B5633C] sm:p-4 sm:pb-6"
+              initial={{ opacity: 0, y: 40, rotate: 4, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, rotate: -1.5, scale: 1 }}
+              whileHover={{ rotate: 0, scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.35 }}
+              className="group relative block w-full cursor-zoom-in rounded-[2rem] bg-white p-3 pb-5 text-left shadow-[0_24px_50px_-18px_rgba(34,49,39,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F6B52]"
               aria-label={`Perbesar foto utama: ${hero.photo.alt}`}
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F4EDE2]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.4rem] bg-[#E4ECDD]">
                 <img
                   src={hero.photo.src}
                   alt={hero.photo.alt}
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#2B2118]/70 px-2.5 py-1 text-[11px] font-medium text-[#FFFDF9] opacity-90 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#223127]/70 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
                   <Expand className="h-3 w-3" />
-                  <span>Perbesar</span>
+                  Perbesar
                 </span>
               </div>
+              <p className="mt-3 px-2 font-hand text-2xl leading-snug text-[#3C5540]">
+                {hero.photo.caption}
+              </p>
+            </motion.button>
 
-              <div className="mt-3.5 px-1">
-                <p className="font-serif-body text-sm italic leading-snug text-[#4E3F35]">
-                  {hero.photo.caption}
-                </p>
-              </div>
-            </button>
+            {/* Stiker melayang */}
+            <span
+              className="float-soft absolute -top-5 -right-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CDE3E4] text-[#4F6B52] shadow-md"
+              style={{ '--r': '8deg' } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              <Star className="h-6 w-6 fill-[#F6E3A1]" />
+            </span>
+            <span
+              className="float-soft absolute bottom-10 -left-6 flex h-11 w-11 items-center justify-center rounded-full bg-[#F6E3A1] text-[#4F6B52] shadow-md"
+              style={{ '--r': '-10deg', '--float-duration': '7s' } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <span
+              className="float-soft absolute -right-4 bottom-24 flex h-10 w-10 items-center justify-center rounded-full bg-[#F2C6C0] text-[#C66F65] shadow-md"
+              style={{ '--r': '6deg', '--float-duration': '5s' } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              <Heart className="h-5 w-5 fill-current" />
+            </span>
           </div>
         </motion.div>
       </div>

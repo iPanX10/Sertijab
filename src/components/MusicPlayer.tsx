@@ -82,17 +82,17 @@ export function MusicPlayer({ music }: MusicPlayerProps) {
         onClick={() => void handleToggle()}
         aria-pressed={isPlaying}
         aria-label={isPlaying ? music.buttonLabelPlaying : music.buttonLabelIdle}
-        className={`group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-left shadow-[0_12px_30px_-8px_rgba(43,33,24,0.28)] backdrop-blur-md transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5633C] ${
+        className={`group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-left shadow-[0_12px_30px_-8px_rgba(34,49,39,0.28)] backdrop-blur-md transition-all active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F6B52] ${
           isPlaying
-            ? 'border-[#B5633C]/40 bg-[#2B2118] text-[#FFFDF9]'
-            : 'border-[#E7DCCD] bg-[#FFFDF9]/95 text-[#2B2118] hover:bg-[#F4EDE2]'
+            ? 'border-[#4F6B52]/40 bg-[#223127] text-[#FFFEF8]'
+            : 'border-[#D6E0CD] bg-[#FFFEF8]/95 text-[#223127] hover:bg-[#E4ECDD]'
         }`}
       >
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
             isPlaying
-              ? 'bg-[#B5633C] text-[#FFFDF9]'
-              : 'bg-[#F4EDE2] text-[#B5633C] group-hover:bg-[#E7DCCD]'
+              ? 'bg-[#4F6B52] text-[#FFFEF8]'
+              : 'bg-[#E4ECDD] text-[#4F6B52] group-hover:bg-[#D6E0CD]'
           }`}
         >
           {isPlaying ? (
@@ -111,7 +111,7 @@ export function MusicPlayer({ music }: MusicPlayerProps) {
           </span>
           <span
             className={`block max-w-[130px] truncate text-[11px] ${
-              isPlaying ? 'text-[#E7DCCD]' : 'text-[#6B5A4E]'
+              isPlaying ? 'text-[#D6E0CD]' : 'text-[#58695B]'
             }`}
           >
             {music.title}
@@ -121,9 +121,9 @@ export function MusicPlayer({ music }: MusicPlayerProps) {
         {/* Bar equalizer sederhana, aktif hanya saat musik diputar */}
         {isPlaying && (
           <span className="flex h-4 items-end gap-0.5 pr-0.5" aria-hidden="true">
-            <span className="w-0.5 animate-pulse rounded-full bg-[#D69F66] h-2" />
-            <span className="w-0.5 animate-bounce rounded-full bg-[#D69F66] h-3.5" />
-            <span className="w-0.5 animate-pulse rounded-full bg-[#D69F66] h-2.5" />
+            <span className="w-0.5 animate-pulse rounded-full bg-[#9DB598] h-2" />
+            <span className="w-0.5 animate-bounce rounded-full bg-[#9DB598] h-3.5" />
+            <span className="w-0.5 animate-pulse rounded-full bg-[#9DB598] h-2.5" />
           </span>
         )}
       </button>
