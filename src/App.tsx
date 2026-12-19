@@ -41,7 +41,7 @@ export function App() {
           labName={kenanganData.siteMeta.labName}
         />
 
-        <main className="pb-24 sm:pb-14">
+        <main>
           <HeroSection
             hero={kenanganData.hero}
             onOpenPhoto={setSelectedPhoto}
