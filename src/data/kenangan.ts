@@ -108,7 +108,7 @@ export const kenanganData: KenanganData = {
     ctaLabel: 'Baca Cerita Kita',
     photo: {
       id: 'hero-main',
-      src: '/images/DSCF4748.webp',
+      src: '/images/hero.jpeg',
       alt: 'Foto utama kenangan bersama Kak Laurita di Lab Manajemen Lanjut',
       caption: 'Kak Laurita — Mentor yang sabar membimbing kami di Lab Manajemen Lanjut.',
       date: 'Lab Manajemen Lanjut',
@@ -124,55 +124,55 @@ export const kenanganData: KenanganData = {
     moments: [
       {
         id: 'moment-1',
-        date: 'Awal Pertemuan',
+        date: '30 Maret 2026',
         tag: 'Pertama Kali Jaga',
         title: 'Hari Pertama Jadi Asisten & Programmer Di Lab Manajemen Lanjut',
         story:
-          'Masih ingat pertama kali jaga lab sebagai asisten & programmer, sedikit canggung tapi juga merasa bangga bisa membantu. Terlebih di sini saya juga belajar banyak hal baru, mulai dari isi kartu praktikum, menilai Laporan Pendahuluan dan Laporan Akhir.',
-        photo: '/images/ujian1.webp',
+          'Awal jaga masih pada malu-malu kucing, masih canggung dan masih jaim apalagi pas sesi nungguin bis. Untungnya ada Kak Laurita yang crewet, bawel, dan berisik jadi suasana nya lebih aktif terus juga jadi akrab satu sama lain. Dan juga Kak Laurita ngajarin ngisi kartu praktikum.',
+        photo: '/images/day1.webp',
         photoAlt: 'Suasana awal perkenalan di ruang Lab Manajemen Lanjut',
-        photoCaption: 'Foto pertama setelah ujian',
+        photoCaption: 'Day 1 Akt 33 Naik Bis Gundar',
       },
       {
         id: 'moment-2',
-        date: 'Day 1 Pake Batik ManLan',
-        tag: 'Full Tim Sesuai Jadwal',
-        title: 'Coretan Catatan dan Diskusi Panjang yang Mencerdaskan',
+        date: '13 April 2026',
+        tag: 'Pertama Kali Minggu Ujian',
+        title: 'Serba Serbi Selama Jaga Di Karawaci',
         story:
-          'Setiap kali kami bingung menyusun alur analisis atau laporan manajemen, Kak Laurita tidak pernah langsung memberi jalan pintas. Kakak selalu mengajak kami berpikir runtut sampai akhirnya kami menemukan jawabannya sendiri.',
-        photo: '/images/batik1.webp',
+          'Inget ga Kak, Rakha ngajar 2 bab selama 15 menit demi ngejar bis, udah gitu masih kena sinis dosen sama supir bis bahkan Alvi aja sampe mau di tinggalin sama bis nya.',
+        photo: '/images/ujian1.webp',
         photoAlt: 'Catatan diskusi dan bimbingan materi manajemen',
-        photoCaption: 'Kak Marissa pertama kali ga backup.',
+        photoCaption: 'Kena Sinis Dosen & Supir.',
       },
       {
         id: 'moment-3',
-        date: 'Momen Deadline',
-        tag: 'Kerja Bersama',
-        title: 'Belajar Tetap Tenang di Tengah Revisi dan Tenggat Waktu',
+        date: '27 April 2026',
+        tag: 'Ada Akamsi Karawaci',
+        title: 'Jaga Setelah LDKA',
         story:
-          'Ada masa-masa ketika jadwal terasa padat dan revisi datang bertubi-tubi. Di saat kami mulai panik, kehadiran Kakak yang tenang dan solutif selalu jadi pengingat untuk menarik napas dan membereskan satu hal pada satu waktu.',
+          'Jujur disini masih pada kecapean karena minggu baru pada pulang dari LDKA dan masih pada tepar, rasanya masih mau istirahat dari pulang kegiatan LDKA, meskipun gitu harus tetep profesional dan juga sebelum praktikum mulai kita cerita-cerita selama di LDKA dan jadi ga bosen.',
         photo: '/images/1.webp',
         photoAlt: 'Momen mengerjakan tugas lab bersama di sore hari',
-        photoCaption: 'Sore menjelang tenggat, ditemani kopi dan arahan sabar.',
+        photoCaption: 'Tepar Setelah LDKA.',
       },
       {
         id: 'moment-4',
-        date: 'Sela Kesibukan',
+        date: '13 Juli 2026',
         tag: 'Kebersamaan',
-        title: 'Obrolan Ringan yang Membuat Lab Terasa Seperti Rumah',
+        title: 'Day 1 Full Tim Jaga',
         story:
-          'Di luar urusan modul dan target lab, obrolan santai di sela istirahat tentang kuliah, rencana ke depan, dan cerita sehari-hari selalu jadi bagian yang paling dirindukan. Kakak tidak cuma mentor, tapi juga kakak yang mau mendengar.',
-        photo: '/images/day1.webp',
+          'Akhirnya setelah sekian lama, Kak Marisa jaga juga, rasanya tetap senang bisa melihat Kak Marisa kembali bertugas. Hari pertama ini jadi momen yang cukup berkesan, mulai dari suasana jaga, kesibukan yang datang silih berganti, sampai obrolan kecil yang bikin suasana jadi lebih menyenangkan. Semoga ini jadi awal dari banyak cerita seru lainnya. Semangat terus, Kak Marisa! Jangan lupa istirahat di tengah kesibukan.',
+        photo: '/images/batik1.webp',
         photoAlt: 'Suasana hangat bercerita bersama di sela kegiatan lab',
-        photoCaption: 'Obrolan ringan yang selalu mengisi ulang energi.',
+        photoCaption: 'Ada Kak Marisa Cuyy.',
       },
       {
         id: 'moment-5',
-        date: 'Training Terakhir · Sep 2026',
+        date: '07 September 2026',
         tag: 'Terima Kasih',
-        title: 'Melangkah ke Babak Baru dengan Bekal dari Kakak',
+        title: 'Melangkah ke Babak Baru',
         story:
-          'Sebentar lagi masa kebersamaan di periode ini akan berlanjut ke langkah masing-masing. Semua kesabaran, ketelitian, dan kepercayaan yang Kak Laurita berikan akan terus kami bawa jauh setelah keluar dari pintu lab.',
+          'Training Terakhir ketemu sama Kak Laurita. Udah ga kerasa yaa Kak sekarang udah jadi budak korporat tapi kalau kangen kita-kita tinggal chat aja, mau makan-makan atau ajak main juga boleh (bayarin tapi), Sukses buat Kak Lau kedepannya, kalau udah sukses jangan lupa beli laptop biar ga kejadian pas di bis.',
         photo: '/images/t1.webp',
         photoAlt: 'Kenangan penutup periode di Lab Manajemen Lanjut',
         photoCaption: 'Sampai jumpa di cerita-cerita baik berikutnya, Kak.',
@@ -255,69 +255,75 @@ export const kenanganData: KenanganData = {
   },
 
   lessons: {
-    eyebrow: 'Pelajaran Berharga',
-    title: 'Hal-Hal yang Kami Pelajari dari Kak Laurita',
-    subtitle:
-      'Bukan hanya soal teori dan manajemen di atas kertas, tapi juga cara bersikap, bekerja rapi, dan memanusiakan proses.',
-    quote:
-      '“Pelan-pelan saja, pahami akarnya dulu. Kalau dasarnya kuat, masalah serumit apa pun pasti ketemu jalan keluarnya.”',
-    quoteContext: 'Hal yang paling sering terasa dari cara Kak Laurita membimbing',
-    items: [
-      {
-        number: '01',
-        title: 'Berpikir Runtut Sebelum Menarik Kesimpulan',
-        description:
-          'Kakak selalu mengajarkan untuk tidak terburu-buru menghakimi data atau masalah. Kami belajar memetakan akar persoalan, mengecek ulang asumsi, baru menyusun langkah yang jelas.',
-        highlight: 'Ketelitian & Logika',
-      },
-      {
-        number: '02',
-        title: 'Tetap Tenang Saat Rencana Tidak Sesuai Harapan',
-        description:
-          'Setiap kali ada revisi mendadak atau kendala di tengah jalan, sikap Kak Laurita yang tidak panik menular ke kami. Dari situ kami belajar bahwa ketenangan adalah setengah dari solusi.',
-        highlight: 'Ketenangan Sikap',
-      },
-      {
-        number: '03',
-        title: 'Mendengar dengan Utuh Sebelum Memberi Arahan',
-        description:
-          'Kakak tidak pernah memotong cerita saat kami mencoba menjelaskan kesulitan. Cara Kakak mendengarkan membuat kami merasa dihargai dan lebih berani menyampaikan ide.',
-        highlight: 'Empati Mentor',
-      },
-      {
-        number: '04',
-        title: 'Merawat Detail Kecil dalam Setiap Pekerjaan',
-        description:
-          'Dari kerapian laporan sampai cara menyampaikan presentasi, Kak Laurita membiasakan kami untuk peduli pada kualitas. Hasil yang rapi adalah bentuk penghargaan pada diri sendiri dan orang lain.',
-        highlight: 'Standar Kualitas',
-      },
-      {
-        number: '05',
-        title: 'Membimbing Tanpa Membuat Merasa Kecil',
-        description:
-          'Koreksi dari Kakak selalu datang dengan niat membangun, bukan menyalahkan. Pelajaran terbesarnya: menjadi orang yang lebih tahu bukan berarti berhenti menjadi ramah dan sabar.',
-        highlight: 'Kepemimpinan Hangat',
-      },
-    ],
+  eyebrow: 'Pelajaran Berharga',
+  title: 'Hal-Hal yang Kami Pelajari dari Kak Laurita',
+  subtitle:
+    'Bukan cuma tentang pekerjaan di lab, modul, atau urusan praktikum. Ada banyak hal sederhana dari Kakak yang tanpa sadar menjadi pelajaran berharga buat kami.',
+  quote:
+    '“Jangan jaim sama rekan jaga, nanti ga dapet moment serunya.”',
+  quoteContext: 'Salah satu pengingat yang paling melekat selama di lab',
+  items: [
+    {
+      number: '01',
+      title: 'Chill Tapi Tetap Tegas',
+      description:
+        'Jadi KP itu ternyata tidak harus selalu serius dan kaku. Bisa tetap santai, bercanda, dan menikmati suasana, tetapi tahu kapan harus tegas, terutama saat menjalankan tanggung jawab dan menghadapi praktikan.',
+      highlight: 'Leadership',
+    },
+    {
+      number: '02',
+      title: 'Jangan Terlalu Ja’im, Nikmati Kebersamaan',
+      description:
+        'Awalnya mungkin masih ada rasa canggung dengan rekan jaga. Tapi dari Kakak kami belajar bahwa hubungan yang akrab justru membuat suasana kerja lebih nyaman. Jangan sampai terlalu menjaga image hingga melewatkan momen-momen seru yang mungkin tidak terulang.',
+      highlight: 'Kebersamaan',
+    },
+    {
+      number: '03',
+      title: 'Tanggung Jawab Tetap Nomor Satu',
+      description:
+        'Sesantai apa pun suasana di lab, tugas dan tanggung jawab tetap harus diselesaikan. Mulai dari urusan praktikum, laporan, hingga pekerjaan lainnya. Kami belajar bahwa profesional bukan berarti harus selalu terlihat serius, tetapi tahu apa yang harus dikerjakan.',
+      highlight: 'Tanggung Jawab',
+    },
+    {
+      number: '04',
+      title: 'Saling Backup dan Jangan Egois',
+      description:
+        'Ada kalanya jadwal padat, ada yang berhalangan, atau pekerjaan datang bersamaan. Dari kebersamaan selama jaga, kami belajar pentingnya saling membantu, memahami kondisi satu sama lain, dan tidak membiarkan rekan berjuang sendirian.',
+      highlight: 'Teamwork',
+    },
+    {
+      number: '05',
+      title: 'Ciptakan Momen, Bukan Sekadar Menjalankan Jadwal',
+      description:
+        'Pada akhirnya, yang akan diingat bukan hanya berapa banyak pekerjaan yang selesai, tetapi juga obrolan random, candaan, cerita di sela-sela jaga, dan kebersamaan yang tercipta. Karena ternyata, hal-hal sederhana itulah yang membuat pengalaman di lab terasa berkesan.',
+      highlight: 'Memori & Apresiasi',
+    },
+  ],
   },
-
+  
   letter: {
-    eyebrow: 'Surat Penutup',
-    title: 'Catatan Terima Kasih untuk Kakak',
-    dateLabel: 'Lab Manajemen Lanjut · Menuju Januari 2027',
-    salutation: 'Untuk Kak Laurita yang baik,',
+    eyebrow: 'Sedikit Kata Sebelum Berpisah',
+    title: 'Sampai Bertemu di Cerita Berikutnya, Kak!',
+    dateLabel: 'Lab Manajemen Lanjut · Januari 2027',
+    salutation: 'Untuk Kak Laurita,',
+
     paragraphs: [
-      'Terima kasih banyak sudah menjadi mentor yang begitu sabar, hangat, dan tulus selama menemani kami di Lab Manajemen Lanjut. Halaman kecil ini mungkin tidak cukup untuk merangkum semua waktu, tenaga, dan perhatian yang sudah Kakak luangkan, tapi kami ingin semua momen baik ini punya tempat pulang yang rapi.',
-      'Banyak hal yang awalnya terasa berat dan membingungkan pelan-pelan jadi bisa kami lalui karena cara Kakak membimbing. Terima kasih sudah selalu meluangkan waktu untuk membaca catatan kami, menjawab pertanyaan yang kadang berulang, dan tetap tersenyum bahkan saat jadwal sama-sama sedang padat.',
-      'Lebih dari sekadar ilmu manajemen dan urusan laboratorium, kami belajar banyak dari ketenangan, ketekunan, dan kebaikan hati Kakak dalam memperlakukan orang-orang di sekitar. Kehadiran Kakak membuat perjalanan di lab ini terasa jauh lebih ringan dan berarti.',
-      'Memasuki awal tahun 2027 dan langkah-langkah Kakak selanjutnya, semoga segala rencana baik yang sedang Kakak perjuangkan dimudahkan jalannya, selalu diberi kesehatan, dan dikelilingi oleh orang-orang yang tulus mendukung seperti Kakak mendukung kami.',
+      'Rasanya baru kemarin kita mulai mengenal Kakak, menjalani hari-hari di lab, belajar banyak hal, dan melewati berbagai kesibukan bersama. Tidak terasa, sekarang sudah sampai di bagian ketika kami harus menuliskan ucapan terima kasih untuk Kakak.',
+
+      'Terima kasih sudah menjadi bagian dari perjalanan kami di Lab Manajemen Lanjut. Terima kasih untuk setiap arahan, bantuan, teguran, candaan, obrolan random, dan waktu yang Kakak luangkan. Bahkan hal-hal kecil yang mungkin bagi Kakak biasa saja, ternyata menjadi kenangan tersendiri bagi kami.',
+
+      'Kami sadar, selama bersama pasti ada banyak tingkah, pertanyaan, kesalahan, bahkan mungkin hal-hal yang membuat Kakak geleng-geleng kepala. Maaf kalau selama ini kami pernah merepotkan atau membuat Kakak kesal. Tapi dari semua itu, kami benar-benar bersyukur pernah mendapat kesempatan untuk belajar dan menghabiskan waktu bersama Kakak.',
+
+      'Semoga setelah ini perjalanan Kakak semakin menyenangkan. Semoga semua rencana dan impian yang sedang Kakak perjuangkan bisa tercapai, selalu diberi kesehatan, dilancarkan segala urusannya, dan dipertemukan dengan banyak hal baik.',
     ],
+
     closingWish:
-      'Terima kasih sekali lagi, Kak Laurita. Semoga halaman ini bisa menjadi pengingat kecil bahwa kehadiran Kakak di lab pernah sangat berarti bagi kami.',
+      'Mungkin kebersamaan kita di lab punya batas waktu, tetapi cerita dan kenangannya akan tetap kami simpan. Terima kasih sudah pernah menjadi bagian dari cerita kami. Sampai bertemu di kesempatan dan cerita baik berikutnya, Kak Laurita!',
+
     signature: {
-      closing: 'Dengan penuh hormat dan terima kasih,',
+      closing: 'Dari kami yang akan selalu mengingat cerita ini,',
       name: 'Ayam Warna-Warni Karawaci',
-      role: 'Lab Manajemen Lanjut',
+      role: 'Alvi - Gloria - Ivan',
     },
   },
 
