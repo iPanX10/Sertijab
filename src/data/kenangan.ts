@@ -141,7 +141,7 @@ export const kenanganData: KenanganData = {
         story:
           'Inget ga Kak, Rakha ngajar 2 bab selama 15 menit demi ngejar bis, udah gitu masih kena sinis dosen sama supir bis bahkan Alvi aja sampe mau di tinggalin sama bis nya.',
         photo: '/images/ujian1.webp',
-        photoAlt: 'Catatan diskusi dan bimbingan materi manajemen',
+        photoAlt: 'Alvi hampir ditinggal',
         photoCaption: 'Kena Sinis Dosen & Supir.',
       },
       {
@@ -152,7 +152,7 @@ export const kenanganData: KenanganData = {
         story:
           'Jujur disini masih pada kecapean karena minggu baru pada pulang dari LDKA dan masih pada tepar, rasanya masih mau istirahat dari pulang kegiatan LDKA, meskipun gitu harus tetep profesional dan juga sebelum praktikum mulai kita cerita-cerita selama di LDKA dan jadi ga bosen.',
         photo: '/images/1.webp',
-        photoAlt: 'Momen mengerjakan tugas lab bersama di sore hari',
+        photoAlt: 'Momen',
         photoCaption: 'Tepar Setelah LDKA.',
       },
       {
@@ -190,7 +190,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-1',
         src: '/images/t1.webp',
-        alt: 'Bingkai kenangan diskusi pagi di Lab Manajemen Lanjut',
+        alt: 'Last 2026',
         caption: 'Pertemuan terakhir di 2026',
         date: 'Lab Manajemen Lanjut',
         aspect: 'portrait',
@@ -198,7 +198,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-2',
         src: '/images/batik1.webp',
-        alt: 'Bingkai kenangan catatan dan materi bimbingan',
+        alt: 'Batik',
         caption: 'Day 1 punya batik ManLan',
         date: 'Batik ManLan',
         aspect: 'landscape',
@@ -206,7 +206,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-3',
         src: '/images/ujian1.webp',
-        alt: 'Bingkai kenangan suasana meja kerja lab sore hari',
+        alt: 'Kena Sinis',
         caption: 'Gelombang 1 with Rakha',
         date: 'Minggu Ujian',
         aspect: 'square',
@@ -214,7 +214,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-4',
         src: '/images/day1.webp',
-        alt: 'Bingkai kenangan evaluasi bersama mentor',
+        alt: 'Kejadian Gokil',
         caption: 'Detik-detik laptop panas',
         date: 'Otw Karawaci',
         aspect: 'portrait',
@@ -222,7 +222,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-5',
         src: '/images/11.webp',
-        alt: 'Bingkai kenangan istirahat dan tawa bersama',
+        alt: 'Makan Es Krim',
         caption: 'Training terakhir',
         date: 'Istirahat Sejenak',
         aspect: 'landscape',
@@ -230,7 +230,7 @@ export const kenanganData: KenanganData = {
       {
         id: 'gal-6',
         src: '/images/14.webp',
-        alt: 'Bingkai kenangan persiapan presentasi akhir',
+        alt: 'Fotbar Training AP PP',
         caption: 'Foto bareng buat keperluan Oprec',
         date: 'Otw Punya Adek 34',
         aspect: 'square',
