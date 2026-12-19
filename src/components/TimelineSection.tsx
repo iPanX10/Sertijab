@@ -128,7 +128,7 @@ function MomentChapter({ moment, index, total, onOpenPhoto }: MomentChapterProps
           variants={textContainer}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.35 }}
+          viewport={{ once: false, amount: 0.35 }}
           className={isEven ? '' : 'md:order-1'}
         >
           <motion.p
@@ -175,7 +175,7 @@ export function TimelineSection({ timeline, onOpenPhoto }: TimelineSectionProps)
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
