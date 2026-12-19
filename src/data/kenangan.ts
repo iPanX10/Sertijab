@@ -329,7 +329,7 @@ export const kenanganData: KenanganData = {
 
   music: {
     enabled: true,
-    title: 'Sore di Ruang Lab',
+    title: 'Manajemen Lanjut',
     artist: 'Musik Latar Hangat',
     // Taruh file .mp3 Anda di public/audio/backsound.mp3 lalu isi '/audio/backsound.mp3'.
     // Jika dikosongkan (''), instrumen ambient hangat bawaan akan diputar saat tombol ditekan.
