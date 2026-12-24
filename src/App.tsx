@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TimelineSection } from './components/TimelineSection';
 import { GallerySection } from './components/GallerySection';
+import { ScrapbookSection, albumPhotos } from './components/ScrapbookSection';
 import { LessonsSection } from './components/LessonsSection';
 import { ClosingLetterSection } from './components/ClosingLetterSection';
 import { LightboxModal } from './components/LightboxModal';
@@ -30,6 +31,7 @@ export function App() {
       kenanganData.hero.photo,
       ...timelinePhotos,
       ...kenanganData.gallery.photos,
+      ...albumPhotos,
     ];
   }, []);
 
@@ -55,6 +57,11 @@ export function App() {
           <GallerySection
             gallery={kenanganData.gallery}
             isLightboxOpen={selectedPhoto !== null}
+            onOpenPhoto={setSelectedPhoto}
+          />
+
+          <ScrapbookSection
+            photos={albumPhotos}
             onOpenPhoto={setSelectedPhoto}
           />
 

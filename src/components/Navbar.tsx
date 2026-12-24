@@ -11,6 +11,7 @@ const navLinks = [
   { href: '#pembuka', label: 'Pembuka' },
   { href: '#linimasa', label: 'Linimasa' },
   { href: '#galeri', label: 'Galeri' },
+  { href: '#scrapbook', label: 'Album' },
   { href: '#pelajaran', label: 'Pelajaran' },
   { href: '#surat', label: 'Surat' },
 ];
